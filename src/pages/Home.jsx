@@ -4,10 +4,13 @@ import ProjectVisual from '../components/ProjectVisual';
 import Reveal from '../components/Reveal';
 import TextReveal from '../components/TextReveal';
 import InteractivePreview from '../components/InteractivePreview';
+import HudiFeature from '../components/HudiFeature';
 
 export default function Home() {
   function scrollToWork() {
-    document.getElementById('selected-work').scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' });
+    const work = document.getElementById('selected-work');
+    work.focus({ preventScroll: true });
+    work.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' });
   }
   return <>
     <section className="hero" aria-labelledby="hero-title">
@@ -28,17 +31,14 @@ export default function Home() {
       <h2 className="eyebrow" id="currently-title">00 / Currently</h2>
       <dl className="currently-grid">
         <div className="currently-item">
-          <dt><i aria-hidden="true" />Working</dt>
-          <dd><strong>Software Developer Intern</strong><span>IBM</span></dd>
-        </div>
-        <div className="currently-item">
-          <dt>Studying</dt>
+          <dt><i aria-hidden="true" />Studying</dt>
           <dd><strong>CS + Business</strong><span>University of Maryland</span></dd>
         </div>
       </dl>
     </Reveal>
-    <section className="selected-work wrap" id="selected-work" aria-labelledby="work-title">
-      <div className="section-heading"><div><span className="eyebrow">01 / Selected work</span><TextReveal id="work-title" text="Projects" /></div><Link className="text-link" to="/projects">All projects <span aria-hidden="true">↗</span></Link></div>
+    <section className="selected-work wrap" id="selected-work" tabIndex={-1} aria-labelledby="work-title">
+      <div className="section-heading"><TextReveal id="work-title" text="Selected work" /><Link className="text-link" to="/projects">All projects <span aria-hidden="true">↗</span></Link></div>
+      <HudiFeature />
       <div className="featured-grid">
         <Reveal><Link className="work-card" to="/projects#grafux"><InteractivePreview><ProjectVisual kind="grafux" /></InteractivePreview><div className="work-card-heading"><h3>grafux</h3><span aria-hidden="true">↗</span></div><p>A different way to see your filesystem.</p><span className="project-category">Developer tools · Go / Canvas / d3-force</span></Link></Reveal>
         <Reveal delay={0.12}><Link className="work-card" to="/projects#itinera"><InteractivePreview><ProjectVisual kind="itinera" /></InteractivePreview><div className="work-card-heading"><h3>Itinera</h3><span aria-hidden="true">↗</span></div><p>Turn the places you save into a trip you can take.</p><span className="project-category">Travel planning · React / TypeScript / Python</span></Link></Reveal>
